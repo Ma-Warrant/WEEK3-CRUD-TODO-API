@@ -34,7 +34,7 @@ app.get('/todos/:id', (req, res) => {
 // POST New – Create
 app.post('/todos', (req, res) => {
   const newTodo = { id: todos.length + 1, ...req.body }; // Auto-ID
-  // Validate task fied
+  // Validate task fieLd
   if(!("task" in newTodo)){
     return res.status(400).send("Missing task field");
   }
@@ -52,7 +52,7 @@ app.patch('/todos/:id', (req, res) => {
   res.status(200).json(todo);
 });
 
-// DELETE Remove
+// DELETE 
 app.delete('/todos/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const initialLength = todos.length;
@@ -71,5 +71,5 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Server error!' });
 });
 
-const PORT = 3002;
+const PORT = 4000;
 app.listen(PORT, () => console.log(`Server on port ${PORT}`));
